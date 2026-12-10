@@ -7,201 +7,317 @@
     <script src="https://telegram.org"></script>
     <style>
         :root {
-            --bg-dark: #090d16;
-            --card-bg: #111827;
-            --neon-blue: #00d2ff;
-            --neon-green: #00ff88;
+            --bg-main: #0a0a0c;
+            --card-bg: #16161a;
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-green: #00ff88;
+            --accent-blue: #00d2ff;
             --text-main: #ffffff;
-            --text-muted: #94a3b8;
+            --text-muted: #8e8e93;
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark);
+            background-color: var(--bg-main);
             color: var(--text-main);
             margin: 0;
-            padding: 16px;
+            padding: 12px 12px 84px 12px;
         }
-        .header {
-            text-align: center;
-            margin-bottom: 24px;
-            padding: 16px;
-            background: linear-gradient(135deg, rgba(0, 210, 255, 0.1), rgba(0, 255, 136, 0.1));
-            border: 1px solid rgba(0, 255, 136, 0.2);
-            border-radius: 16px;
+        .hero-banner {
+            position: relative;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #0d1b2a 0%, #092622 50%, #0a0a0c 100%);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            overflow: hidden;
         }
-        .header h1 {
-            font-size: 24px;
-            font-weight: 900;
-            letter-spacing: 1px;
-            margin: 0 0 6px 0;
-            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .header p {
-            font-size: 13px;
-            color: var(--neon-green);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin: 0;
-            font-weight: 600;
-        }
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid rgba(0, 210, 255, 0.15);
-            border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-        }
-        .card.featured {
-            border: 1px solid var(--neon-green);
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.12);
-        }
-        .badge {
-            display: inline-block;
-            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
-            color: #090d16;
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
             font-size: 11px;
             font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 6px;
-            margin-bottom: 8px;
+            letter-spacing: 0.8px;
+            margin-bottom: 14px;
             text-transform: uppercase;
         }
-        .badge.soon {
-            background: rgba(0, 210, 255, 0.2);
-            color: var(--neon-blue);
-            border: 1px solid var(--neon-blue);
+        .brand-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
         }
-        .card-title {
-            font-size: 18px;
-            font-weight: bold;
-            margin: 0 0 8px 0;
-            color: #ffffff;
+        .hero-title {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin: 0 0 6px 0;
         }
-        .card-desc {
-            font-size: 14px;
-            line-height: 1.4;
+        .hero-title span {
+            color: var(--accent-green);
+        }
+        .hero-sub {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin: 0;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .product-card:active {
+            transform: scale(0.97);
+            border-color: var(--accent-green);
+        }
+        .card-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .card-name {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 0 0 4px 0;
+        }
+        .card-type {
+            font-size: 12px;
             color: var(--text-muted);
             margin: 0 0 12px 0;
         }
-        .features {
-            font-size: 13px;
-            margin: 0 0 16px 0;
-            padding-left: 18px;
-            color: #e2e8f0;
+        .card-price {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff;
         }
-        .features li {
-            margin-bottom: 5px;
+        .card-price span {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--accent-green);
         }
-        .features li::marker {
-            color: var(--neon-green);
+        .card-price.soon span {
+            color: var(--accent-blue);
         }
-        .price-row {
+        .section-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+        .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 12px;
         }
-        .price {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--neon-green);
-        }
-        .btn {
-            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
-            color: #090d16;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 20px;
+        .section-title {
             font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: transform 0.1s, opacity 0.2s;
+            font-weight: 700;
         }
-        .btn:active {
-            transform: scale(0.96);
-            opacity: 0.85;
-        }
-        .btn.disabled {
-            background: #1e293b;
-            color: #64748b;
-            cursor: default;
-        }
-        .footer {
-            text-align: center;
-            margin-top: 24px;
-            padding-bottom: 12px;
-            font-size: 13px;
+        .section-badge {
+            font-size: 12px;
             color: var(--text-muted);
         }
-        .dev-link {
-            display: inline-block;
-            margin-top: 8px;
-            color: var(--neon-blue);
+        .steps-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #e2e8f0;
+        }
+        .step-num {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+        .online-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+        .stats-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .stats-big {
+            font-size: 24px;
+            font-weight: 800;
+        }
+        .stats-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .ticker {
+            font-size: 12px;
+            color: #cbd5e1;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .action-row {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             text-decoration: none;
-            font-weight: 600;
-            border: 1px solid rgba(0, 210, 255, 0.3);
+            color: #ffffff;
+        }
+        .action-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .action-icon {
+            font-size: 22px;
+        }
+        .action-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .action-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            background: rgba(24, 24, 28, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
             padding: 8px 16px;
-            border-radius: 8px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+        }
+        .nav-item {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 20px;
+            padding: 6px 12px;
+            border-radius: 14px;
+            cursor: pointer;
+        }
+        .nav-item.active {
+            background: #ffffff;
+            color: #0a0a0c;
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>VARKON STUDIO</h1>
-        <p>CRMP Mobile Development</p>
+    <div class="hero-banner">
+        <div class="brand-pill">
+            <span class="brand-dot"></span> VARKON STUDIO
+        </div>
+        <h1 class="hero-title">Свой сервер<br><span>CRMP Mobile</span></h1>
+        <p class="hero-sub">Разработка систем, сливы и сборки от darksoul #VRKN</p>
     </div>
 
-    <div class="card featured">
-        <div class="badge">Доступно сейчас</div>
-        <div class="card-title">Разработка и настройка на заказ</div>
-        <div class="card-desc">Индивидуальная работа с вашим проектом от разработчика студии.</div>
-        <ul class="features">
-            <li>Написание систем и скриптов на Pawn</li>
-            <li>Исправление багов и оптимизация мода</li>
-            <li>Сборка и настройка лаунчера / VDS</li>
-        </ul>
-        <div class="price-row">
-            <span class="price">Договорная</span>
-            <button class="btn" onclick="orderService('Разработка / настройка на заказ')">Заказать</button>
+    <div class="grid-2">
+        <div class="product-card" onclick="sendAction('Заказ: Разработка и фикс багов (Pawn / Лаунчер)')">
+            <div>
+                <div class="card-icon">🛠</div>
+                <div class="card-name">DEV НА ЗАКАЗ</div>
+                <div class="card-type">Pawn + Лаунчер + VDS</div>
+            </div>
+            <div class="card-price">От 300 ₽ <span>заказать →</span></div>
+        </div>
+
+        <div class="product-card" onclick="sendAction('Предзаказ: Фирменная сборка VARKON')">
+            <div>
+                <div class="card-icon">❄️</div>
+                <div class="card-name">VARKON BUILD</div>
+                <div class="card-type">мод + лаунчер</div>
+            </div>
+            <div class="card-price soon">Скоро <span>в разработке</span></div>
         </div>
     </div>
 
-    <div class="card">
-        <div class="badge soon">В разработке</div>
-        <div class="card-title">Фирменная сборка VARKON</div>
-        <div class="card-desc">Первая полноценная копия CRMP Mobile от нашей студии. Следите за новостями в канале!</div>
-        <ul class="features">
-            <li>Оптимизированный мод и база данных</li>
-            <li>Лаунчер и веб-часть в комплекте</li>
-        </ul>
-        <div class="price-row">
-            <span class="price" style="color: #94a3b8;">Скоро релиз</span>
-            <button class="btn disabled">Ожидается</button>
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Заказ в 3 шага</span>
+            <span class="section-badge">🕒 Быстрый старт</span>
+        </div>
+        <div class="steps-row">
+            <div class="step-item"><span class="step-num">1</span> ТЗ / Задача</div>
+            <div class="step-item"><span class="step-num">2</span> Сборка</div>
+            <div class="step-item"><span class="step-num">3</span> Запуск</div>
         </div>
     </div>
 
-    <div class="footer">
-        <div>Разработка и поддержка: <b>darksoul #VRKN</b></div>
-        <a href="https://t.me" class="dev-link">💬 Написать разработчику (@darksoul_vrkn)</a>
+    <div class="section-card">
+        <div class="online-tag">
+            <span class="pulse-dot"></span> <b>VARKON STUDIO</b> • Активная разработка
+        </div>
+        <div class="stats-row">
+            <span class="stats-big">24/7</span>
+            <span class="stats-desc">поддержка и сливы в канале</span>
+        </div>
+        <div class="ticker">
+            ⚡ В работе: <b>Фирменный мод VARKON CRMP</b> • Релиз скоро
+        </div>
     </div>
 
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        tg.setHeaderColor('#090d16');
-        tg.setBackgroundColor('#090d16');
+    <a href="https://t.me" class="action-row">
+        <div class="action-left">
+            <span class="action-icon">💬</span>
+            <div>
+                <div class="action-title">Связаться с разработчиком</div>
+                <div class="action-sub">darksoul #VRKN (@darksoul_vrkn)</div>
+            </div>
+        </div>
+        <span>→</span>
+    </a>
 
-        function orderService(serviceName) {
-            const data = JSON.stringify({
-                item: serviceName
-            });
-            tg.sendData(data);
-        }
-    </script>
-</body>
-</html>
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active">🏠</a>
