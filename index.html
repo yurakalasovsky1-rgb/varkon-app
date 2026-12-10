@@ -9,18 +9,18 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;background:#08080a;color:#fff;padding:12px 12px 92px}
 .hero{position:relative;border-radius:22px;padding:18px;margin-bottom:10px;background:radial-gradient(circle at 80% 30%,rgba(0,210,255,.28),transparent 55%),radial-gradient(circle at 15% 85%,rgba(0,255,136,.18),transparent 50%),linear-gradient(145deg,#121722 0%,#0b0d12 100%);border:1px solid rgba(255,255,255,.08);min-height:175px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.hero-bg-car{position:absolute;right:-10px;bottom:-5px;font-size:95px;opacity:.18;filter:drop-shadow(0 0 20px #00d2ff);pointer-events:none}
+.hero-bg{position:absolute;right:-10px;bottom:-5px;font-size:95px;opacity:.18;pointer-events:none}
 .hero-top{display:flex;justify-content:space-between;align-items:center;z-index:2}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:.5px}
 .brand-ava{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#00d2ff,#00ff88);color:#08080a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
 .top-btns{display:flex;gap:8px}
-.icon-circle{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;text-decoration:none;cursor:pointer}
+.icon-circle{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;cursor:pointer}
 .hero-text{z-index:2;margin-top:24px}
 .hero-text h1{font-size:26px;font-weight:800;line-height:1.12;margin-bottom:6px}
 .hero-text h1 span{display:block;font-weight:400;color:#e4e4e7}
 .hero-text p{font-size:13px;color:#9ca3af}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.card{position:relative;background:linear-gradient(180deg,#18181c 0%,#111114 100%);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer}
+.card{position:relative;background:linear-gradient(180deg,#18181c 0%,#111114 100%);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;transition:transform .12s}
 .card:active{transform:scale(.97);border-color:#00ff88}
 .card-art{position:absolute;right:-6px;top:12px;font-size:64px;opacity:.22;pointer-events:none}
 .card-emoji{font-size:32px;margin-bottom:18px;z-index:2}
@@ -28,7 +28,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Ro
 .card-title{font-size:13px;font-weight:800;text-transform:uppercase;margin-bottom:3px}
 .card-sub{font-size:12px;color:#8e8e93;margin-bottom:12px}
 .card-price{font-size:16px;font-weight:800}
-.card-price span{font-size:11px;font-weight:400;color:#8e8e93}
+.card-price span{font-size:11px;font-weight:400;color:#00ff88}
 .box{background:#131316;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
 .box-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .box-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
@@ -45,68 +45,78 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Ro
 .sparkline{width:95px;height:32px}
 .ticker{font-size:12px;color:#e4e4e7;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:6px}
 .ticker span{color:#71717a}
-.list-row{background:#131316;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-decoration:none;color:#fff}
+.list-row{background:#131316;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
 .list-left{display:flex;align-items:center;gap:12px}
 .list-ico{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
 .new-tag{position:absolute;bottom:-4px;background:#00d2ff;color:#08080a;font-size:8px;font-weight:900;padding:1px 5px;border-radius:6px}
 .list-title{font-size:14px;font-weight:700;margin-bottom:2px}
 .list-sub{font-size:12px;color:#8e8e93}
-.nav{position:fixed;bottom:12px;left:12px;right:12px;background:rgba(24,24,28,.92);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;z-index:99}
-.nav-btn{flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#8e8e93;text-decoration:none;cursor:pointer}
+.nav{position:fixed;bottom:12px;left:12px;right:12px;background:rgba(24,24,28,.95);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;z-index:90}
+.nav-btn{flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#8e8e93;cursor:pointer}
 .nav-btn.active{background:#fff;color:#08080a}
+/* Всплывающее окно (Шторка покупки/инфо) */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;z-index:100}
+.modal-bg.open{display:flex}
+.modal{width:100%;background:#16161a;border-top:1px solid rgba(255,255,255,.12);border-radius:24px 24px 0 0;padding:20px 18px 32px;animation:up .2s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.m-title{font-size:18px;font-weight:800}
+.m-close{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+.m-desc{font-size:14px;line-height:1.45;color:#cbd5e1;margin-bottom:18px;white-space:pre-line}
+.m-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#00d2ff,#00ff88);color:#08080a;font-size:15px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
 
 <div class="hero">
-    <div class="hero-bg-car">🏎</div>
+    <div class="hero-bg">🏎</div>
     <div class="hero-top">
         <div class="brand"><div class="brand-ava">V</div>VARKON</div>
         <div class="top-btns">
-            <div class="icon-circle" onclick="send('Запрос прайса VARKON STUDIO')">⊞</div>
-            <a href="https://t.me" class="icon-circle">👨‍💻</a>
+            <div class="icon-circle" onclick="openModal('О студии VARKON','Разработка систем на Pawn, настройка лаунчеров, фикс багов и сливы для CRMP Mobile.\n\nОснователь: darksoul #VRKN','Написать @darksoul_vrkn','https://t.me')">ℹ️</div>
+            <div class="icon-circle" onclick="openLink('https://t.me')">👨‍💻</div>
         </div>
     </div>
     <div class="hero-text">
         <h1>Свой сервер<span>CRMP Mobile</span></h1>
-        <p>Разработка и сливы под ключ • от 300 ₽</p>
+        <p>Разработка и сливы под ключ • от 399 ₽</p>
     </div>
 </div>
 
 <div class="grid">
-    <div class="card" onclick="send('Заказ: VARKON ULTRA (Разработка систем + Лаунчер)')">
+    <div class="card" onclick="openOrder('VARKON ULTRA (999 ₽)','• Написание сложных систем на Pawn\n• Сборка и привязка лаунчера\n• Настройка VDS и базы данных MySQL\n• Полная поддержка от darksoul #VRKN')">
         <div class="card-art">🕴</div>
         <div class="card-emoji">👑</div>
         <div class="card-info">
             <div class="card-title">VARKON ULTRA</div>
             <div class="card-sub">pawn + лаунчер</div>
-            <div class="card-price">999 ₽ <span>на заказ</span></div>
+            <div class="card-price">999 ₽ <span>купить →</span></div>
         </div>
     </div>
-    <div class="card" onclick="send('Заказ: VARKON PRO (Фикс багов и настройка)')">
+    <div class="card" onclick="openOrder('VARKON PRO (399 ₽)','• Исправление багов и крашей в моде\n• Установка готовых систем / маппинга\n• Базовая настройка сервера и БД')">
         <div class="card-art">👩‍🎤</div>
         <div class="card-emoji">💎</div>
         <div class="card-info">
             <div class="card-title">VARKON PRO</div>
             <div class="card-sub">системы + фикс</div>
-            <div class="card-price">399 ₽ <span>на заказ</span></div>
+            <div class="card-price">399 ₽ <span>купить →</span></div>
         </div>
     </div>
 </div>
 
-<div class="box" onclick="send('Инструкция: Запуск в 3 шага')">
+<div class="box" onclick="openModal('Как проходит заказ?','1. Выбираете нужный пакет и описываете задачу.\n2. Разработчик @darksoul_vrkn оценивает сроки и приступает к работе.\n3. Получаете готовый результат с проверкой на сервере.','Перейти в чат с разработчиком','https://t.me')">
     <div class="box-head">
         <div class="box-title">Запуск в 3 шага</div>
         <div class="box-right">🕒 10–15 мин <span class="arrow-btn">→</span></div>
     </div>
     <div class="steps">
         <div class="step"><b>1</b> Проект</div>
-        <div class="step"><b>2</b> Хостинг</div>
-        <div class="step"><b>3</b> Доступы боту</div>
+        <div class="step"><b>2</b> Сборка</div>
+        <div class="step"><b>3</b> Запуск</div>
     </div>
 </div>
 
-<div class="box" onclick="send('Статус разработки VARKON BUILD')">
+<div class="box" onclick="openModal('VARKON BUILD — В разработке','Сейчас команда VARKON STUDIO готовит собственную чистую сборку CRMP Mobile (мод + лаунчер + сайт).\n\nСледите за новостями и бесплатными сливами в нашем канале!','Написать разработчику','https://t.me')">
     <div class="box-head">
         <div class="box-title"><span class="badge-on"><span class="dot"></span>ONLINE</span> Студия VARKON в работе</div>
         <span class="arrow-btn">→</span>
@@ -120,42 +130,5 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Ro
     <div class="ticker">👑 В разработке <b>VARKON BUILD</b> <span>· релиз скоро</span></div>
 </div>
 
-<div class="list-row" onclick="send('Сравнение: PRO или ULTRA?')">
+<div class="list-row" onclick="openModal('Сравнение: PRO или ULTRA?','💎 VARKON PRO (399 ₽):\nПодходит для точечного фикса багов, настройки хостинга и установки отдельных скриптов.\n\n👑 VARKON ULTRA (999 ₽):\nМаксимальный пакет: разработка систем с нуля, работа с лаунчером и полная настройка проекта.','Оформить заказ','https://t.me')">
     <div class="list-left">
-        <div class="list-ico">🔍</div>
-        <div>
-            <div class="list-title">PRO или ULTRA?</div>
-            <div class="list-sub">Сравни, что входит в каждый</div>
-        </div>
-    </div>
-    <span class="arrow-btn">→</span>
-</div>
-
-<div class="list-row" onclick="send('Свежее в VARKON: Бесплатные сливы')">
-    <div class="list-left">
-        <div class="list-ico">❄️<span class="new-tag">NEW</span></div>
-        <div>
-            <div class="list-title">Свежее в VARKON</div>
-            <div class="list-sub">Новые сливы и системы CRMP</div>
-        </div>
-    </div>
-    <span class="arrow-btn">→</span>
-</div>
-
-<div class="nav">
-    <div class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠</div>
-    <div class="nav-btn" onclick="send('Каталог услуг VARKON STUDIO')">🛍</div>
-    <a href="https://t.me" class="nav-btn">💬</a>
-    <div class="nav-btn" onclick="send('Информация о VARKON STUDIO')">ℹ️</div>
-    <a href="https://t.me" class="nav-btn">👤</a>
-</div>
-
-<script>
-const tg=window.Telegram.WebApp;
-tg.expand();
-tg.setHeaderColor('#08080a');
-tg.setBackgroundColor('#08080a');
-function send(item){tg.sendData(JSON.stringify({item:item}))}
-</script>
-</body>
-</html>
