@@ -154,21 +154,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 </div>
 
 <script>
-const tg = window.Telegram.WebApp;
-tg.expand();
-tg.setHeaderColor('#08080a');
-tg.setBackgroundColor('#08080a');
+const tg = window.Telegram ? window.Telegram.WebApp : null;
+const user = 'darksoul_vrkn';
+
+if (tg) {
+    tg.expand();
+    tg.setHeaderColor('#08080a');
+    tg.setBackgroundColor('#08080a');
+}
 
 function setTab(el) {
     document.querySelectorAll('.nbtn').forEach(b => b.classList.remove('act'));
     el.classList.add('act');
 }
 
-function go(url) {
-    if (tg.openTelegramLink && url.startsWith('https://t.me')) {
-        tg.openTelegramLink(url);
+function go(path) {
+    const clean = (!path || path.startsWith('http')) ? user : path;
+    const fullUrl = 'https:/' + '/t.me/' + clean;
+    if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(fullUrl);
     } else {
-        window.open(url, '_blank');
+        window.location.href = fullUrl;
     }
 }
 
@@ -176,12 +182,12 @@ function closeM() {
     document.getElementById('mbg').classList.remove('open');
 }
 
-function openInfo(title, desc, btnText, url) {
+function openInfo(title, desc, btnText) {
     document.getElementById('mt').innerText = title;
     document.getElementById('md').innerText = desc;
     const btn = document.getElementById('mb');
     btn.innerText = btnText;
-    btn.onclick = function() { go(url); };
+    btn.onclick = function() { go(user); };
     document.getElementById('mbg').classList.add('open');
 }
 
@@ -192,11 +198,14 @@ function openBuy(itemTitle, desc) {
     btn.innerText = 'Купить / Оформить заказ';
     btn.onclick = function() {
         const msg = encodeURIComponent('Здравствуйте! Хочу оформить: ' + itemTitle);
-        go('https://t.me' + msg);
-        try { tg.sendData(JSON.stringify({item: itemTitle})); } catch(e) {}
+        go(user + '?text=' + msg);
+        if (tg) {
+            try { tg.sendData(JSON.stringify({item: itemTitle})); } catch(e) {}
+        }
     };
     document.getElementById('mbg').classList.add('open');
 }
 </script>
 </body>
 </html>
+
