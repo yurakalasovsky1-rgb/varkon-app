@@ -3,151 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VARKON STUDIO — CRMP Mobile Development</title>
+    <title>VARKON STUDIO — CRMP Mobile</title>
     <script src="https://telegram.org"></script>
     <style>
-        :root {
-            --bg-main: #0a0a0c;
-            --card-bg: #16161a;
-            --card-border: rgba(255, 255, 255, 0.08);
-            --accent-green: #00ff88;
-            --accent-blue: #00d2ff;
-            --text-main: #ffffff;
-            --text-muted: #8e8e93;
-        }
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background-color: #09090b;
+            color: #ffffff;
             margin: 0;
-            padding: 12px 12px 84px 12px;
+            padding: 12px 12px 92px 12px;
         }
-        .hero-banner {
+        .hero {
             position: relative;
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, #0d1b2a 0%, #092622 50%, #0a0a0c 100%);
-            border: 1px solid rgba(0, 255, 136, 0.25);
-            overflow: hidden;
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 10px;
+            background: radial-gradient(circle at 85% 20%, rgba(0, 210, 255, 0.25), transparent 55%),
+                        radial-gradient(circle at 20% 80%, rgba(0, 255, 136, 0.18), transparent 50%),
+                        linear-gradient(145deg, #141824 0%, #0d0f14 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            min-height: 165px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
-        .brand-pill {
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11px;
+            gap: 8px;
             font-weight: 800;
-            letter-spacing: 0.8px;
-            margin-bottom: 14px;
-            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
         }
-        .brand-dot {
-            width: 8px;
-            height: 8px;
+        .logo-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #00d2ff, #00ff88);
+            color: #09090b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+        }
+        .hero-icons {
+            display: flex;
+            gap: 8px;
+        }
+        .circle-btn {
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
-            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            text-decoration: none;
         }
-        .hero-title {
-            font-size: 24px;
+        .hero-bottom h1 {
+            font-size: 26px;
             font-weight: 800;
-            line-height: 1.15;
-            margin: 0 0 6px 0;
+            line-height: 1.1;
+            margin: 18px 0 6px 0;
         }
-        .hero-title span {
-            color: var(--accent-green);
+        .hero-bottom h1 span {
+            font-weight: 400;
+            color: #e2e8f0;
         }
-        .hero-sub {
+        .hero-bottom p {
             font-size: 13px;
-            color: #cbd5e1;
+            color: #9ca3af;
             margin: 0;
         }
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
-        .product-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
+        .card-sq {
+            background: linear-gradient(180deg, #18181c 0%, #121215 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
             padding: 14px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            min-height: 155px;
             cursor: pointer;
         }
-        .product-card:active {
+        .card-sq:active {
             transform: scale(0.97);
-            border-color: var(--accent-green);
+            border-color: #00ff88;
         }
-        .card-icon {
-            font-size: 28px;
-            margin-bottom: 10px;
+        .sq-emoji {
+            font-size: 32px;
+            margin-bottom: 14px;
         }
-        .card-name {
+        .sq-title {
             font-size: 13px;
             font-weight: 800;
             text-transform: uppercase;
-            margin: 0 0 4px 0;
+            margin: 0 0 3px 0;
         }
-        .card-type {
+        .sq-sub {
             font-size: 12px;
-            color: var(--text-muted);
+            color: #8e8e93;
             margin: 0 0 12px 0;
         }
-        .card-price {
-            font-size: 15px;
+        .sq-price {
+            font-size: 16px;
             font-weight: 800;
-            color: #ffffff;
         }
-        .card-price span {
+        .sq-price span {
             font-size: 11px;
-            font-weight: 500;
-            color: var(--accent-green);
+            font-weight: 400;
+            color: #8e8e93;
         }
-        .card-price.soon span {
-            color: var(--accent-blue);
-        }
-        .section-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
+        .box {
+            background-color: #141417;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
             padding: 14px 16px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
-        .section-header {
+        .box-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
         }
-        .section-title {
+        .box-title {
             font-size: 14px;
             font-weight: 700;
         }
-        .section-badge {
+        .box-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             font-size: 12px;
-            color: var(--text-muted);
+            color: #8e8e93;
         }
-        .steps-row {
+        .arrow-pill {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #fff;
+        }
+        .steps {
             display: flex;
             justify-content: space-between;
             gap: 6px;
         }
-        .step-item {
+        .step {
             display: flex;
             align-items: center;
             gap: 6px;
             font-size: 12px;
-            color: #e2e8f0;
+            color: #e4e4e7;
         }
         .step-num {
             width: 18px;
@@ -159,165 +189,149 @@
             justify-content: center;
             font-size: 10px;
             font-weight: 700;
-            color: var(--accent-green);
         }
-        .online-tag {
+        .online-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: #e2e8f0;
-            margin-bottom: 8px;
+            gap: 5px;
+            background: rgba(0, 255, 136, 0.12);
+            color: #00ff88;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-right: 6px;
         }
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent-green);
+        .online-dot {
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
-            box-shadow: 0 0 8px var(--accent-green);
+            background: #00ff88;
         }
-        .stats-row {
+        .stats-flex {
             display: flex;
-            align-items: baseline;
-            gap: 8px;
-            margin-bottom: 10px;
+            justify-content: space-between;
+            align-items: center;
+            margin: 6px 0 10px 0;
         }
-        .stats-big {
-            font-size: 24px;
+        .stats-num {
+            font-size: 26px;
             font-weight: 800;
         }
-        .stats-desc {
+        .stats-num span {
             font-size: 12px;
-            color: var(--text-muted);
+            font-weight: 400;
+            color: #8e8e93;
         }
-        .ticker {
+        .ticker-line {
             font-size: 12px;
-            color: #cbd5e1;
-            padding-top: 8px;
+            color: #d4d4d8;
+            padding-top: 10px;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
-        .action-row {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
+        .ticker-line span {
+            color: #71717a;
+        }
+        .row-btn {
+            background-color: #141417;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
             padding: 14px 16px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            cursor: pointer;
             text-decoration: none;
             color: #ffffff;
         }
-        .action-left {
+        .row-left {
             display: flex;
             align-items: center;
             gap: 12px;
         }
-        .action-icon {
-            font-size: 22px;
+        .row-ico {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
         }
-        .action-title {
+        .row-title {
             font-size: 14px;
             font-weight: 700;
             margin-bottom: 2px;
         }
-        .action-sub {
+        .row-sub {
             font-size: 12px;
-            color: var(--text-muted);
+            color: #8e8e93;
         }
-        .bottom-nav {
+        .tab-bar {
             position: fixed;
             bottom: 12px;
             left: 12px;
             right: 12px;
-            background: rgba(24, 24, 28, 0.95);
+            background: rgba(24, 24, 28, 0.92);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            padding: 8px 16px;
+            border-radius: 26px;
+            padding: 6px 10px;
             display: flex;
-            justify-content: space-around;
+            justify-content: space-between;
             align-items: center;
-            z-index: 100;
+            z-index: 99;
         }
-        .nav-item {
-            color: var(--text-muted);
+        .tab-btn {
+            flex: 1;
+            height: 42px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            color: #8e8e93;
             text-decoration: none;
-            font-size: 20px;
-            padding: 6px 12px;
-            border-radius: 14px;
             cursor: pointer;
         }
-        .nav-item.active {
+        .tab-btn.active {
             background: #ffffff;
-            color: #0a0a0c;
+            color: #09090b;
         }
     </style>
 </head>
 <body>
 
-    <div class="hero-banner">
-        <div class="brand-pill">
-            <span class="brand-dot"></span> VARKON STUDIO
+    <div class="hero">
+        <div class="hero-top">
+            <div class="logo-badge">
+                <div class="logo-icon">V</div>
+                VARKON
+            </div>
+            <div class="hero-icons">
+                <a href="https://t.me" class="circle-btn">💬</a>
+                <div class="circle-btn" onclick="sendAction('Запрос каталога VARKON STUDIO')">⚡</div>
+            </div>
         </div>
-        <h1 class="hero-title">Свой сервер<br><span>CRMP Mobile</span></h1>
-        <p class="hero-sub">Разработка систем, сливы и сборки от darksoul #VRKN</p>
+        <div class="hero-bottom">
+            <h1>Свой сервер<br><span>CRMP Mobile</span></h1>
+            <p>Разработка систем и сливы от darksoul #VRKN</p>
+        </div>
     </div>
 
     <div class="grid-2">
-        <div class="product-card" onclick="sendAction('Заказ: Разработка и фикс багов (Pawn / Лаунчер)')">
+        <div class="card-sq" onclick="sendAction('Заказ: DEV НА ЗАКАЗ (Pawn + Лаунчер)')">
             <div>
-                <div class="card-icon">🛠</div>
-                <div class="card-name">DEV НА ЗАКАЗ</div>
-                <div class="card-type">Pawn + Лаунчер + VDS</div>
+                <div class="sq-emoji">👑</div>
+                <div class="sq-title">DEV НА ЗАКАЗ</div>
+                <div class="sq-sub">pawn + лаунчер</div>
             </div>
-            <div class="card-price">От 300 ₽ <span>заказать →</span></div>
+            <div class="sq-price">От 300 ₽ <span>заказать</span></div>
         </div>
 
-        <div class="product-card" onclick="sendAction('Предзаказ: Фирменная сборка VARKON')">
+        <div class="card-sq" onclick="sendAction('Предзаказ: VARKON BUILD (Скоро релиз)')">
             <div>
-                <div class="card-icon">❄️</div>
-                <div class="card-name">VARKON BUILD</div>
-                <div class="card-type">мод + лаунчер</div>
-            </div>
-            <div class="card-price soon">Скоро <span>в разработке</span></div>
-        </div>
-    </div>
-
-    <div class="section-card">
-        <div class="section-header">
-            <span class="section-title">Заказ в 3 шага</span>
-            <span class="section-badge">🕒 Быстрый старт</span>
-        </div>
-        <div class="steps-row">
-            <div class="step-item"><span class="step-num">1</span> ТЗ / Задача</div>
-            <div class="step-item"><span class="step-num">2</span> Сборка</div>
-            <div class="step-item"><span class="step-num">3</span> Запуск</div>
-        </div>
-    </div>
-
-    <div class="section-card">
-        <div class="online-tag">
-            <span class="pulse-dot"></span> <b>VARKON STUDIO</b> • Активная разработка
-        </div>
-        <div class="stats-row">
-            <span class="stats-big">24/7</span>
-            <span class="stats-desc">поддержка и сливы в канале</span>
-        </div>
-        <div class="ticker">
-            ⚡ В работе: <b>Фирменный мод VARKON CRMP</b> • Релиз скоро
-        </div>
-    </div>
-
-    <a href="https://t.me" class="action-row">
-        <div class="action-left">
-            <span class="action-icon">💬</span>
-            <div>
-                <div class="action-title">Связаться с разработчиком</div>
-                <div class="action-sub">darksoul #VRKN (@darksoul_vrkn)</div>
-            </div>
-        </div>
-        <span>→</span>
-    </a>
-
-    <div class="bottom-nav">
-        <a href="#" class="nav-item active">🏠</a>
+                <div class="sq-emoji">💎</div>
+                <div class="sq-title">VARKON BUILD</div>
