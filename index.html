@@ -162,11 +162,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
                 Оплата официальными звёздами Telegram внутри приложения. Сумма: <b id="starsAmount" style="color:#ffd700">220 ⭐️</b>
             </div>
 
-            <div id="manualBox" style="display:none">
-                <div style="font-size:11px;color:#8e8e93;margin-bottom:4px">Реквизиты (нажмите для копирования):</div>
-                <div onclick="copyReq()" style="background:#16161a;padding:10px 12px;border-radius:10px;font-family:monospace;font-size:13px;font-weight:700;color:#00ff88;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:10px">
-                    <span id="reqText">2200 7000 0000 0000</span>
+                        <div id="manualBox" style="display:none">
+                <div style="font-size:11px;color:#8e8e93;margin-bottom:4px">Реквизиты (нажмите, чтобы скопировать):</div>
+                <div onclick="copyReq()" style="background:#16161a;padding:10px 12px;border-radius:10px;font-family:monospace;font-size:13px;font-weight:700;color:#00ff88;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:6px">
+                    <span id="reqText">9112 3801 7997 0233</span>
                     <span style="font-size:11px;color:#00d2ff" id="copyStatus">Копировать</span>
+                </div>
+                <div id="payHint" style="font-size:11px;color:#94a3b8;margin-bottom:10px;line-height:1.35">
+                    Для оплаты из РФ: Сбер / Т-Банк → Перевод за рубеж (Беларусь) по номеру карты Белкарт или СБП +375...
                 </div>
                 <input type="text" id="clientContact" placeholder="Ваш @username для выдачи заказа" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#16161a;color:#fff;font-size:13px;outline:none">
             </div>
@@ -179,7 +182,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <script>
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 const REQUISITES = {
-    card: '2200 7000 0000 0000 (Т-Банк / СБП)',
+    card: '9112 0000 0000 0000 (Белкарт / РБ)',
     crypto: 'TYourTronWalletAddressHere123456789'
 };
 let currentItem = '';
@@ -228,6 +231,7 @@ function setPay(type) {
     } else {
         document.getElementById('starsInfo').style.display = 'none';
         document.getElementById('manualBox').style.display = 'block';
+        document.getElementById('payHint').style.display = (type === 'card') ? 'block' : 'none';
         document.getElementById('reqText').innerText = REQUISITES[type];
         document.getElementById('copyStatus').innerText = 'Копировать';
         btn.innerText = '✅ Я оплатил — подтвердить';
@@ -308,6 +312,3 @@ function openBuy(itemTitle, desc) {
 </script>
 </body>
 </html>
- 
-
-
