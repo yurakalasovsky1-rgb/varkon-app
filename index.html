@@ -149,13 +149,42 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
             <div class="mclose" onclick="closeM()">✕</div>
         </div>
         <div class="mdesc" id="md">Описание</div>
+        
+        <div id="payBox" style="display:none;background:#0d0d10;border:1px solid rgba(0,255,136,.25);border-radius:16px;padding:14px;margin-bottom:16px">
+            <div style="font-size:12px;color:#8e8e93;margin-bottom:8px">Выберите способ оплаты:</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px">
+                <button type="button" onclick="setPay('stars')" id="pStars" style="padding:8px 4px;border-radius:10px;border:1px solid #ffd700;background:rgba(255,215,0,.15);color:#ffd700;font-weight:800;font-size:11px;cursor:pointer">⭐️ Stars</button>
+                <button type="button" onclick="setPay('card')" id="pCard" style="padding:8px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#16161a;color:#8e8e93;font-weight:700;font-size:11px;cursor:pointer">💳 Карта</button>
+                <button type="button" onclick="setPay('crypto')" id="pCrypto" style="padding:8px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#16161a;color:#8e8e93;font-weight:700;font-size:11px;cursor:pointer">💎 USDT</button>
+            </div>
+            
+            <div id="starsInfo" style="background:#16161a;padding:12px;border-radius:10px;font-size:13px;color:#e2e8f0;margin-bottom:4px">
+                Оплата официальными звёздами Telegram внутри приложения. Сумма: <b id="starsAmount" style="color:#ffd700">220 ⭐️</b>
+            </div>
+
+            <div id="manualBox" style="display:none">
+                <div style="font-size:11px;color:#8e8e93;margin-bottom:4px">Реквизиты (нажмите для копирования):</div>
+                <div onclick="copyReq()" style="background:#16161a;padding:10px 12px;border-radius:10px;font-family:monospace;font-size:13px;font-weight:700;color:#00ff88;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:10px">
+                    <span id="reqText">2200 7000 0000 0000</span>
+                    <span style="font-size:11px;color:#00d2ff" id="copyStatus">Копировать</span>
+                </div>
+                <input type="text" id="clientContact" placeholder="Ваш @username для выдачи заказа" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#16161a;color:#fff;font-size:13px;outline:none">
+            </div>
+        </div>
+
         <button class="mbtn" id="mb">Продолжить</button>
     </div>
 </div>
 
 <script>
 const tg = window.Telegram ? window.Telegram.WebApp : null;
-const user = 'darksoul_vrkn';
+const REQUISITES = {
+    card: '2200 7000 0000 0000 (Т-Банк / СБП)',
+    crypto: 'TYourTronWalletAddressHere123456789'
+};
+let currentItem = '';
+let currentStars = 220;
+let currentMethod = 'stars';
 
 if (tg) {
     tg.expand();
@@ -169,43 +198,116 @@ function setTab(el) {
 }
 
 function go(path) {
-    const clean = (!path || path.startsWith('http')) ? user : path;
-    const fullUrl = 'https:/' + '/t.me/' + clean;
-    if (tg && tg.openTelegramLink) {
-        tg.openTelegramLink(fullUrl);
-    } else {
-        window.location.href = fullUrl;
-    }
+    const clean = (!path || path.startsWith('http')) ? 'darksoul_vrkn' : path;
+    const url = 'https:/' + '/t.me/' + clean;
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+    else window.location.href = url;
 }
 
 function closeM() {
     document.getElementById('mbg').classList.remove('open');
 }
 
+function setPay(type) {
+    currentMethod = type;
+    const btns = {stars: 'pStars', card: 'pCard', crypto: 'pCrypto'};
+    Object.keys(btns).forEach(k => {
+        const el = document.getElementById(btns[k]);
+        const active = k === type;
+        el.style.borderColor = active ? (k === 'stars' ? '#ffd700' : '#00ff88') : 'rgba(255,255,255,.1)';
+        el.style.background = active ? (k === 'stars' ? 'rgba(255,215,0,.15)' : 'rgba(0,255,136,.15)') : '#16161a';
+        el.style.color = active ? (k === 'stars' ? '#ffd700' : '#fff') : '#8e8e93';
+    });
+
+    const btn = document.getElementById('mb');
+    if (type === 'stars') {
+        document.getElementById('starsInfo').style.display = 'block';
+        document.getElementById('manualBox').style.display = 'none';
+        btn.innerText = '⭐️ Оплатить ' + currentStars + ' Stars';
+        btn.style.background = 'linear-gradient(90deg, #ffd700, #ffaa00)';
+    } else {
+        document.getElementById('starsInfo').style.display = 'none';
+        document.getElementById('manualBox').style.display = 'block';
+        document.getElementById('reqText').innerText = REQUISITES[type];
+        document.getElementById('copyStatus').innerText = 'Копировать';
+        btn.innerText = '✅ Я оплатил — подтвердить';
+        btn.style.background = 'linear-gradient(90deg, #00d2ff, #00ff88)';
+    }
+}
+
+function copyReq() {
+    const text = document.getElementById('reqText').innerText.split(' (')[0];
+    navigator.clipboard.writeText(text);
+    document.getElementById('copyStatus').innerText = 'Скопировано!';
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+}
+
 function openInfo(title, desc, btnText) {
+    document.getElementById('payBox').style.display = 'none';
     document.getElementById('mt').innerText = title;
     document.getElementById('md').innerText = desc;
     const btn = document.getElementById('mb');
     btn.innerText = btnText;
-    btn.onclick = function() { go(user); };
+    btn.style.background = 'linear-gradient(90deg,#00d2ff,#00ff88)';
+    btn.onclick = function() { closeM(); };
     document.getElementById('mbg').classList.add('open');
 }
 
 function openBuy(itemTitle, desc) {
+    currentItem = itemTitle;
+    currentStars = itemTitle.includes('999') ? 550 : 220;
+    document.getElementById('starsAmount').innerText = currentStars + ' ⭐️';
+    
+    document.getElementById('payBox').style.display = 'none';
     document.getElementById('mt').innerText = itemTitle;
     document.getElementById('md').innerText = desc;
     const btn = document.getElementById('mb');
-    btn.innerText = 'Купить / Оформить заказ';
+    btn.innerText = 'Перейти к оплате';
+    btn.style.background = 'linear-gradient(90deg,#00d2ff,#00ff88)';
+    
     btn.onclick = function() {
-        const msg = encodeURIComponent('Здравствуйте! Хочу оформить: ' + itemTitle);
-        go(user + '?text=' + msg);
-        if (tg) {
-            try { tg.sendData(JSON.stringify({item: itemTitle})); } catch(e) {}
-        }
+        document.getElementById('payBox').style.display = 'block';
+        setPay('stars');
+        
+        btn.onclick = function() {
+            if (currentMethod === 'stars') {
+                const payload = JSON.stringify({
+                    action: 'pay_stars',
+                    item: currentItem,
+                    stars: currentStars
+                });
+                if (tg) {
+                    try { tg.sendData(payload); } catch(e) {}
+                }
+                document.getElementById('payBox').style.display = 'none';
+                document.getElementById('mt').innerText = 'Счёт в Stars сформирован!';
+                document.getElementById('md').innerText = 'Официальный счёт на ' + currentStars + ' ⭐️ отправлен вам в чат бота.\n\nНажмите кнопку оплаты в диалоге с ботом!';
+                btn.innerText = 'Закрыть и перейти к оплате';
+                btn.onclick = function() { if(tg) tg.close(); else closeM(); };
+            } else {
+                const contact = document.getElementById('clientContact').value.trim() || 'Не указан';
+                const payload = JSON.stringify({
+                    action: 'manual_pay',
+                    item: currentItem,
+                    method: currentMethod,
+                    contact: contact
+                });
+                if (tg) {
+                    try { tg.sendData(payload); } catch(e) {}
+                }
+                document.getElementById('payBox').style.display = 'none';
+                document.getElementById('mt').innerText = 'Заявка на проверку принята!';
+                document.getElementById('md').innerText = 'Товар: ' + currentItem + '\nОплата передана на проверку. Разработчик @darksoul_vrkn скоро свяжется с вами!';
+                btn.innerText = 'Закрыть окно';
+                btn.onclick = function() { closeM(); };
+            }
+        };
     };
     document.getElementById('mbg').classList.add('open');
 }
 </script>
 </body>
 </html>
+ 
+
 
