@@ -2,112 +2,103 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>VARKON STUDIO</title>
 <script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;background:#08080a;color:#fff;padding:12px 12px 92px}
-.hero{position:relative;border-radius:22px;padding:18px;margin-bottom:10px;background:radial-gradient(circle at 80% 30%,rgba(0,210,255,.28),transparent 55%),radial-gradient(circle at 15% 85%,rgba(0,255,136,.18),transparent 50%),linear-gradient(145deg,#121722 0%,#0b0d12 100%);border:1px solid rgba(255,255,255,.08);min-height:175px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.hero-bg{position:absolute;right:-10px;bottom:-5px;font-size:95px;opacity:.18;pointer-events:none}
-.hero-top{display:flex;justify-content:space-between;align-items:center;z-index:2}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:.5px}
-.brand-ava{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#00d2ff,#00ff88);color:#08080a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
-.top-btns{display:flex;gap:8px}
-.icon-circle{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;cursor:pointer}
-.hero-text{z-index:2;margin-top:24px}
-.hero-text h1{font-size:26px;font-weight:800;line-height:1.12;margin-bottom:6px}
-.hero-text h1 span{display:block;font-weight:400;color:#e4e4e7}
-.hero-text p{font-size:13px;color:#9ca3af}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#08080a;color:#fff;padding:12px 12px 92px}
+.hero{position:relative;border-radius:22px;padding:18px;margin-bottom:10px;background:radial-gradient(circle at 80% 30%,rgba(0,210,255,.25),transparent 55%),radial-gradient(circle at 15% 85%,rgba(0,255,136,.15),transparent 50%),linear-gradient(145deg,#121722,#0b0d12);border:1px solid rgba(255,255,255,.08);min-height:165px;display:flex;flex-direction:column;justify-content:space-between}
+.htop{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.ava{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#00d2ff,#00ff88);color:#08080a;display:flex;align-items:center;justify-content:center;font-weight:900}
+.btns{display:flex;gap:8px}
+.cbtn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer}
+.htext{margin-top:20px}
+.htext h1{font-size:25px;font-weight:800;line-height:1.15;margin-bottom:6px}
+.htext h1 span{display:block;font-weight:400;color:#e4e4e7}
+.htext p{font-size:13px;color:#9ca3af}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.card{position:relative;background:linear-gradient(180deg,#18181c 0%,#111114 100%);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;transition:transform .12s}
+.card{background:linear-gradient(180deg,#18181c,#111114);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
 .card:active{transform:scale(.97);border-color:#00ff88}
-.card-art{position:absolute;right:-6px;top:12px;font-size:64px;opacity:.22;pointer-events:none}
-.card-emoji{font-size:32px;margin-bottom:18px;z-index:2}
-.card-info{z-index:2}
-.card-title{font-size:13px;font-weight:800;text-transform:uppercase;margin-bottom:3px}
-.card-sub{font-size:12px;color:#8e8e93;margin-bottom:12px}
-.card-price{font-size:16px;font-weight:800}
-.card-price span{font-size:11px;font-weight:400;color:#00ff88}
+.badge{display:inline-flex;width:38px;height:34px;border-radius:10px;background:rgba(0,255,136,.12);color:#00ff88;font-weight:900;font-size:13px;align-items:center;justify-content:center;margin-bottom:14px}
+.badge.blue{background:rgba(0,210,255,.12);color:#00d2ff}
+.ctitle{font-size:13px;font-weight:800;text-transform:uppercase;margin-bottom:3px}
+.csub{font-size:12px;color:#8e8e93;margin-bottom:10px}
+.cprice{font-size:16px;font-weight:800}
+.cprice span{font-size:11px;font-weight:500;color:#00ff88}
 .box{background:#131316;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
-.box-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.box-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
-.box-right{display:flex;align-items:center;gap:8px;font-size:12px;color:#8e8e93}
-.arrow-btn{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+.bhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.btitle{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.bright{display:flex;align-items:center;gap:8px;font-size:12px;color:#8e8e93}
+.arr{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 .steps{display:flex;justify-content:space-between;gap:4px}
 .step{display:flex;align-items:center;gap:6px;font-size:12px;color:#e4e4e7}
 .step b{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;font-size:10px}
-.badge-on{display:inline-flex;align-items:center;gap:5px;background:rgba(0,255,136,.15);color:#00ff88;font-size:10px;font-weight:800;padding:3px 8px;border-radius:10px}
+.on{display:inline-flex;align-items:center;gap:5px;background:rgba(0,255,136,.15);color:#00ff88;font-size:10px;font-weight:800;padding:3px 8px;border-radius:10px}
 .dot{width:6px;height:6px;border-radius:50%;background:#00ff88}
-.live-row{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
-.live-num{font-size:28px;font-weight:800}
-.live-num span{font-size:12px;font-weight:400;color:#8e8e93}
-.sparkline{width:95px;height:32px}
-.ticker{font-size:12px;color:#e4e4e7;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:6px}
-.ticker span{color:#71717a}
-.list-row{background:#131316;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
-.list-left{display:flex;align-items:center;gap:12px}
-.list-ico{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
-.new-tag{position:absolute;bottom:-4px;background:#00d2ff;color:#08080a;font-size:8px;font-weight:900;padding:1px 5px;border-radius:6px}
-.list-title{font-size:14px;font-weight:700;margin-bottom:2px}
-.list-sub{font-size:12px;color:#8e8e93}
+.lrow{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
+.lnum{font-size:26px;font-weight:800}
+.lnum span{font-size:12px;font-weight:400;color:#8e8e93}
+.tick{font-size:12px;color:#e4e4e7;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.tick span{color:#71717a}
+.row{background:#131316;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.rleft{display:flex;align-items:center;gap:12px}
+.rico{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#00d2ff;position:relative}
+.ntag{position:absolute;bottom:-4px;background:#00d2ff;color:#08080a;font-size:8px;font-weight:900;padding:1px 5px;border-radius:6px}
+.rtitle{font-size:14px;font-weight:700;margin-bottom:2px}
+.rsub{font-size:12px;color:#8e8e93}
 .nav{position:fixed;bottom:12px;left:12px;right:12px;background:rgba(24,24,28,.95);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;z-index:90}
-.nav-btn{flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#8e8e93;cursor:pointer}
-.nav-btn.active{background:#fff;color:#08080a}
-/* Всплывающее окно (Шторка покупки/инфо) */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;z-index:100}
-.modal-bg.open{display:flex}
-.modal{width:100%;background:#16161a;border-top:1px solid rgba(255,255,255,.12);border-radius:24px 24px 0 0;padding:20px 18px 32px;animation:up .2s ease}
-@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.m-title{font-size:18px;font-weight:800}
-.m-close{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
-.m-desc{font-size:14px;line-height:1.45;color:#cbd5e1;margin-bottom:18px;white-space:pre-line}
-.m-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#00d2ff,#00ff88);color:#08080a;font-size:15px;font-weight:800;cursor:pointer}
+.nbtn{flex:1;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8e8e93;cursor:pointer}
+.nbtn.act{background:#fff;color:#08080a}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:flex-end;z-index:100}
+.mbg.open{display:flex}
+.modal{width:100%;background:#16161a;border-top:1px solid rgba(255,255,255,.15);border-radius:24px 24px 0 0;padding:20px 18px 30px}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mtitle{font-size:18px;font-weight:800}
+.mclose{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+.mdesc{font-size:14px;line-height:1.5;color:#cbd5e1;margin-bottom:18px;white-space:pre-line}
+.mbtn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#00d2ff,#00ff88);color:#08080a;font-size:15px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
-
 <div class="hero">
-    <div class="hero-bg">🏎</div>
-    <div class="hero-top">
-        <div class="brand"><div class="brand-ava">V</div>VARKON</div>
-        <div class="top-btns">
-            <div class="icon-circle" onclick="openModal('О студии VARKON','Разработка систем на Pawn, настройка лаунчеров, фикс багов и сливы для CRMP Mobile.\n\nОснователь: darksoul #VRKN','Написать @darksoul_vrkn','https://t.me')">ℹ️</div>
-            <div class="icon-circle" onclick="openLink('https://t.me')">👨‍💻</div>
+    <div class="htop">
+        <div class="brand"><div class="ava">V</div>VARKON</div>
+        <div class="btns">
+            <div class="cbtn" onclick="openInfo('О студии VARKON','Разработка систем на Pawn, настройка лаунчеров, фикс багов и сливы для CRMP Mobile.\n\nОснователь: darksoul #VRKN','Написать @darksoul_vrkn','https://t.me')">i</div>
+            <div class="cbtn" onclick="go('https://t.me')">TG</div>
         </div>
     </div>
-    <div class="hero-text">
+    <div class="htext">
         <h1>Свой сервер<span>CRMP Mobile</span></h1>
         <p>Разработка и сливы под ключ • от 399 ₽</p>
     </div>
 </div>
 
 <div class="grid">
-    <div class="card" onclick="openOrder('VARKON ULTRA (999 ₽)','• Написание сложных систем на Pawn\n• Сборка и привязка лаунчера\n• Настройка VDS и базы данных MySQL\n• Полная поддержка от darksoul #VRKN')">
-        <div class="card-art">🕴</div>
-        <div class="card-emoji">👑</div>
-        <div class="card-info">
-            <div class="card-title">VARKON ULTRA</div>
-            <div class="card-sub">pawn + лаунчер</div>
-            <div class="card-price">999 ₽ <span>купить →</span></div>
+    <div class="card" onclick="openBuy('VARKON ULTRA (999 ₽)','• Написание сложных систем на Pawn\n• Сборка и привязка лаунчера\n• Настройка VDS и базы данных MySQL\n• Полная поддержка от darksoul #VRKN')">
+        <div class="badge">MAX</div>
+        <div>
+            <div class="ctitle">VARKON ULTRA</div>
+            <div class="csub">pawn + лаунчер</div>
+            <div class="cprice">999 ₽ <span>купить →</span></div>
         </div>
     </div>
-    <div class="card" onclick="openOrder('VARKON PRO (399 ₽)','• Исправление багов и крашей в моде\n• Установка готовых систем / маппинга\n• Базовая настройка сервера и БД')">
-        <div class="card-art">👩‍🎤</div>
-        <div class="card-emoji">💎</div>
-        <div class="card-info">
-            <div class="card-title">VARKON PRO</div>
-            <div class="card-sub">системы + фикс</div>
-            <div class="card-price">399 ₽ <span>купить →</span></div>
+    <div class="card" onclick="openBuy('VARKON PRO (399 ₽)','• Исправление багов и крашей в моде\n• Установка готовых систем / маппинга\n• Базовая настройка сервера и БД')">
+        <div class="badge blue">PRO</div>
+        <div>
+            <div class="ctitle">VARKON PRO</div>
+            <div class="csub">системы + фикс</div>
+            <div class="cprice">399 ₽ <span>купить →</span></div>
         </div>
     </div>
 </div>
 
-<div class="box" onclick="openModal('Как проходит заказ?','1. Выбираете нужный пакет и описываете задачу.\n2. Разработчик @darksoul_vrkn оценивает сроки и приступает к работе.\n3. Получаете готовый результат с проверкой на сервере.','Перейти в чат с разработчиком','https://t.me')">
-    <div class="box-head">
-        <div class="box-title">Запуск в 3 шага</div>
-        <div class="box-right">🕒 10–15 мин <span class="arrow-btn">→</span></div>
+<div class="box" onclick="openInfo('Запуск в 3 шага','1. Выбираете нужный пакет и описываете задачу.\n2. Разработчик @darksoul_vrkn оценивает сроки и делает сборку.\n3. Получаете готовый результат с проверкой.','Написать разработчику','https://t.me')">
+    <div class="bhead">
+        <div class="btitle">Запуск в 3 шага</div>
+        <div class="bright">10–15 мин <span class="arr">→</span></div>
     </div>
     <div class="steps">
         <div class="step"><b>1</b> Проект</div>
@@ -116,19 +107,96 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Ro
     </div>
 </div>
 
-<div class="box" onclick="openModal('VARKON BUILD — В разработке','Сейчас команда VARKON STUDIO готовит собственную чистую сборку CRMP Mobile (мод + лаунчер + сайт).\n\nСледите за новостями и бесплатными сливами в нашем канале!','Написать разработчику','https://t.me')">
-    <div class="box-head">
-        <div class="box-title"><span class="badge-on"><span class="dot"></span>ONLINE</span> Студия VARKON в работе</div>
-        <span class="arrow-btn">→</span>
+<div class="box" onclick="openInfo('VARKON BUILD — В разработке','Сейчас студия VARKON готовит собственную чистую сборку CRMP Mobile (мод + лаунчер + сайт).\n\nСледите за релизами и бесплатными сливами в канале!','Связаться с автором','https://t.me')">
+    <div class="bhead" style="margin-bottom:4px">
+        <div class="btitle"><span class="on"><span class="dot"></span>ONLINE</span> Студия VARKON в работе</div>
+        <span class="arr">→</span>
     </div>
-    <div class="live-row">
-        <div class="live-num">24/7 <span>поддержка · сливы в ТГК</span></div>
-        <svg class="sparkline" viewBox="0 0 100 35">
-            <path d="M0,28 Q15,10 30,22 T60,15 T100,8" fill="none" stroke="#8e8e93" stroke-width="2"/>
-        </svg>
+    <div class="lrow">
+        <div class="lnum">24/7 <span>поддержка · сливы в ТГК</span></div>
+        <svg width="90" height="30" viewBox="0 0 100 35"><path d="M0,28 Q15,10 30,22 T60,15 T100,8" fill="none" stroke="#8e8e93" stroke-width="2"/></svg>
     </div>
-    <div class="ticker">👑 В разработке <b>VARKON BUILD</b> <span>· релиз скоро</span></div>
+    <div class="tick">В разработке: <b>VARKON BUILD</b> <span>· релиз скоро</span></div>
 </div>
 
-<div class="list-row" onclick="openModal('Сравнение: PRO или ULTRA?','💎 VARKON PRO (399 ₽):\nПодходит для точечного фикса багов, настройки хостинга и установки отдельных скриптов.\n\n👑 VARKON ULTRA (999 ₽):\nМаксимальный пакет: разработка систем с нуля, работа с лаунчером и полная настройка проекта.','Оформить заказ','https://t.me')">
-    <div class="list-left">
+<div class="row" onclick="openInfo('PRO или ULTRA?','VARKON PRO (399 ₽):\nТочечный фикс багов, настройка VDS и установка скриптов.\n\nVARKON ULTRA (999 ₽):\nРазработка систем с нуля, работа с лаунчером и полная настройка проекта.','Оформить заказ','https://t.me')">
+    <div class="rleft">
+        <div class="rico">VS</div>
+        <div><div class="rtitle">PRO или ULTRA?</div><div class="rsub">Сравни, что входит в каждый</div></div>
+    </div>
+    <span class="arr">→</span>
+</div>
+
+<div class="row" onclick="openInfo('Свежее в VARKON','Бесплатные сливы систем, маппинга и лаунчеров для CRMP Mobile регулярно выходят в нашем официальном канале.','Написать @darksoul_vrkn','https://t.me')">
+    <div class="rleft">
+        <div class="rico">DEV<span class="ntag">NEW</span></div>
+        <div><div class="rtitle">Свежее в VARKON</div><div class="rsub">Новые сливы и системы CRMP</div></div>
+    </div>
+    <span class="arr">→</span>
+</div>
+
+<div class="nav">
+    <div class="nbtn act" onclick="setTab(this);window.scrollTo({top:0,behavior:'smooth'})">Главная</div>
+    <div class="nbtn" onclick="setTab(this);openBuy('Услуги VARKON STUDIO','Выберите нужный пакет (PRO или ULTRA) или опишите свою задачу для оценки стоимости.')">Услуги</div>
+    <div class="nbtn" onclick="setTab(this);go('https://t.me')">Чат</div>
+    <div class="nbtn" onclick="setTab(this);openInfo('О студии VARKON','VARKON STUDIO — CRMP Mobile Development.\nРазработчик: darksoul #VRKN (@darksoul_vrkn)','Перейти в профиль','https://t.me')">Инфо</div>
+</div>
+
+<div class="mbg" id="mbg" onclick="if(event.target===this)closeM()">
+    <div class="modal">
+        <div class="mhead">
+            <div class="mtitle" id="mt">Заголовок</div>
+            <div class="mclose" onclick="closeM()">✕</div>
+        </div>
+        <div class="mdesc" id="md">Описание</div>
+        <button class="mbtn" id="mb">Продолжить</button>
+    </div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+tg.setHeaderColor('#08080a');
+tg.setBackgroundColor('#08080a');
+
+function setTab(el) {
+    document.querySelectorAll('.nbtn').forEach(b => b.classList.remove('act'));
+    el.classList.add('act');
+}
+
+function go(url) {
+    if (tg.openTelegramLink && url.startsWith('https://t.me')) {
+        tg.openTelegramLink(url);
+    } else {
+        window.open(url, '_blank');
+    }
+}
+
+function closeM() {
+    document.getElementById('mbg').classList.remove('open');
+}
+
+function openInfo(title, desc, btnText, url) {
+    document.getElementById('mt').innerText = title;
+    document.getElementById('md').innerText = desc;
+    const btn = document.getElementById('mb');
+    btn.innerText = btnText;
+    btn.onclick = function() { go(url); };
+    document.getElementById('mbg').classList.add('open');
+}
+
+function openBuy(itemTitle, desc) {
+    document.getElementById('mt').innerText = itemTitle;
+    document.getElementById('md').innerText = desc;
+    const btn = document.getElementById('mb');
+    btn.innerText = 'Купить / Оформить заказ';
+    btn.onclick = function() {
+        const msg = encodeURIComponent('Здравствуйте! Хочу оформить: ' + itemTitle);
+        go('https://t.me' + msg);
+        try { tg.sendData(JSON.stringify({item: itemTitle})); } catch(e) {}
+    };
+    document.getElementById('mbg').classList.add('open');
+}
+</script>
+</body>
+</html>
