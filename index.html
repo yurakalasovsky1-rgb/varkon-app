@@ -1,314 +1,356 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>VARKON STUDIO</title>
-<script src="https://telegram.org"></script>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#08080a;color:#fff;padding:12px 12px 92px}
-.hero{position:relative;border-radius:22px;padding:18px;margin-bottom:10px;background:radial-gradient(circle at 80% 30%,rgba(0,210,255,.25),transparent 55%),radial-gradient(circle at 15% 85%,rgba(0,255,136,.15),transparent 50%),linear-gradient(145deg,#121722,#0b0d12);border:1px solid rgba(255,255,255,.08);min-height:165px;display:flex;flex-direction:column;justify-content:space-between}
-.htop{display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
-.ava{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#00d2ff,#00ff88);color:#08080a;display:flex;align-items:center;justify-content:center;font-weight:900}
-.btns{display:flex;gap:8px}
-.cbtn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer}
-.htext{margin-top:20px}
-.htext h1{font-size:25px;font-weight:800;line-height:1.15;margin-bottom:6px}
-.htext h1 span{display:block;font-weight:400;color:#e4e4e7}
-.htext p{font-size:13px;color:#9ca3af}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.card{background:linear-gradient(180deg,#18181c,#111114);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
-.card:active{transform:scale(.97);border-color:#00ff88}
-.badge{display:inline-flex;width:38px;height:34px;border-radius:10px;background:rgba(0,255,136,.12);color:#00ff88;font-weight:900;font-size:13px;align-items:center;justify-content:center;margin-bottom:14px}
-.badge.blue{background:rgba(0,210,255,.12);color:#00d2ff}
-.ctitle{font-size:13px;font-weight:800;text-transform:uppercase;margin-bottom:3px}
-.csub{font-size:12px;color:#8e8e93;margin-bottom:10px}
-.cprice{font-size:16px;font-weight:800}
-.cprice span{font-size:11px;font-weight:500;color:#00ff88}
-.box{background:#131316;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
-.bhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.btitle{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
-.bright{display:flex;align-items:center;gap:8px;font-size:12px;color:#8e8e93}
-.arr{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
-.steps{display:flex;justify-content:space-between;gap:4px}
-.step{display:flex;align-items:center;gap:6px;font-size:12px;color:#e4e4e7}
-.step b{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;font-size:10px}
-.on{display:inline-flex;align-items:center;gap:5px;background:rgba(0,255,136,.15);color:#00ff88;font-size:10px;font-weight:800;padding:3px 8px;border-radius:10px}
-.dot{width:6px;height:6px;border-radius:50%;background:#00ff88}
-.lrow{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
-.lnum{font-size:26px;font-weight:800}
-.lnum span{font-size:12px;font-weight:400;color:#8e8e93}
-.tick{font-size:12px;color:#e4e4e7;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
-.tick span{color:#71717a}
-.row{background:#131316;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
-.rleft{display:flex;align-items:center;gap:12px}
-.rico{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#00d2ff;position:relative}
-.ntag{position:absolute;bottom:-4px;background:#00d2ff;color:#08080a;font-size:8px;font-weight:900;padding:1px 5px;border-radius:6px}
-.rtitle{font-size:14px;font-weight:700;margin-bottom:2px}
-.rsub{font-size:12px;color:#8e8e93}
-.nav{position:fixed;bottom:12px;left:12px;right:12px;background:rgba(24,24,28,.95);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;z-index:90}
-.nbtn{flex:1;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#8e8e93;cursor:pointer}
-.nbtn.act{background:#fff;color:#08080a}
-.mbg{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:flex-end;z-index:100}
-.mbg.open{display:flex}
-.modal{width:100%;background:#16161a;border-top:1px solid rgba(255,255,255,.15);border-radius:24px 24px 0 0;padding:20px 18px 30px}
-.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.mtitle{font-size:18px;font-weight:800}
-.mclose{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
-.mdesc{font-size:14px;line-height:1.5;color:#cbd5e1;margin-bottom:18px;white-space:pre-line}
-.mbtn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#00d2ff,#00ff88);color:#08080a;font-size:15px;font-weight:800;cursor:pointer}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#191a1e">
+  <title>SKARF SHOP — Новогодний проект BLACK RUSSIA</title>
+  <style>
+    :root {
+      --bg: #17181c;
+      --panel: #1c1d21;
+      --panel-soft: #25221c;
+      --line: rgba(255, 218, 145, .17);
+      --gold: #ffd27b;
+      --gold-deep: #f5bd5d;
+      --text: #f7f5ef;
+      --muted: #bdbab2;
+      --nav-h: 86px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 82% 7%, rgba(116, 65, 24, .38), transparent 34%),
+        radial-gradient(ellipse at 10% 62%, rgba(84, 48, 23, .23), transparent 38%),
+        linear-gradient(155deg, #1a1714 0%, #17181c 44%, #21180f 100%);
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-h) + 32px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .38;
+      background-image:
+        radial-gradient(circle at 13% 17%, #b6a58b 0 2px, transparent 3px),
+        radial-gradient(circle at 73% 31%, #9d8b72 0 1.5px, transparent 3px),
+        radial-gradient(circle at 38% 74%, #b6a58b 0 2px, transparent 3px),
+        radial-gradient(circle at 91% 83%, #9d8b72 0 1.5px, transparent 3px);
+      background-size: 173px 211px, 239px 187px, 211px 263px, 281px 223px;
+    }
+    .app { position: relative; z-index: 1; width: min(100%, 920px); margin: 0 auto; padding: 18px 10px 20px; }
+    .brand { display: flex; align-items: center; gap: 14px; margin: 0 4px 30px; }
+    .brand img { width: 82px; height: 82px; border-radius: 22px; object-fit: cover; border: 1px solid rgba(255,255,255,.13); box-shadow: 0 5px 18px #0006; }
+    .brand-name { font-size: clamp(25px, 6vw, 36px); font-weight: 850; letter-spacing: .5px; }
+    .brand-name span { color: var(--gold); }
+    .product-card {
+      background: linear-gradient(150deg, rgba(28,29,33,.98), rgba(24,25,29,.98));
+      border: 1px solid rgba(255,255,255,.13); border-radius: 30px; padding: 26px 10px 20px;
+      box-shadow: 0 20px 55px rgba(0,0,0,.26); overflow: hidden;
+    }
+    h1 { margin: 0 12px 28px; font-size: clamp(29px, 7vw, 43px); line-height: 1.2; letter-spacing: -.8px; font-weight: 850; }
+    .snow { color: #b9e8ff; }
+    .gallery-wrap { position: relative; margin: 0 0 14px; }
+    .gallery {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 27px;
+      aspect-ratio: 1.58 / 1; background: #101114; touch-action: pan-x;
+    }
+    .gallery::-webkit-scrollbar { display: none; }
+    .gallery img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; }
+    .counter { position: absolute; right: 12px; bottom: 12px; padding: 9px 14px; border-radius: 14px; background: rgba(0,0,0,.76); font-size: 18px; font-weight: 750; }
+    .swipe-hint { color: var(--muted); font-size: 19px; margin: 0 14px 34px; }
+    .buy-box {
+      margin: 0 14px 30px; padding: 21px 22px 18px; border-radius: 30px;
+      background: linear-gradient(135deg, rgba(64,48,25,.96), rgba(48,37,22,.96)); border: 1px solid rgba(255,213,133,.10);
+    }
+    .buy-row { display: grid; grid-template-columns: 1fr 1.18fr; gap: 14px; align-items: center; }
+    .price-label { color: #c9c0b1; font-size: 18px; margin-bottom: 5px; }
+    .price { color: var(--gold); font-size: 36px; line-height: 1.1; font-weight: 850; }
+    button, a { font: inherit; }
+    .btn {
+      border: 0; cursor: pointer; display: flex; justify-content: center; align-items: center; text-align: center;
+      min-height: 76px; padding: 15px 18px; border-radius: 24px; font-weight: 800; font-size: 24px;
+      text-decoration: none; color: #281d0d; background: var(--gold); box-shadow: inset 0 1px 0 #fff7;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .btn:active { transform: scale(.98); filter: brightness(.95); }
+    .reviews {
+      width: 100%; min-height: 76px; margin-top: 14px; border-radius: 23px; color: #fff9ee;
+      background: rgba(38,31,22,.7); border: 1px solid rgba(255,218,145,.18); font-size: 24px;
+    }
+    .section { margin: 0 14px 14px; border: 1px solid rgba(255,255,255,.15); border-radius: 27px; background: rgba(43,37,28,.76); overflow: hidden; }
+    .section summary { list-style: none; cursor: pointer; padding: 23px 22px; color: var(--gold); font-size: 23px; font-weight: 850; }
+    .section summary::-webkit-details-marker { display:none; }
+    .section summary::before { content: "▼"; display: inline-block; font-size: 15px; margin-right: 11px; vertical-align: 3px; }
+    .section:not([open]) summary::before { content: "▶"; }
+    .section ul { margin: -3px 20px 24px 56px; padding: 0; color: #c8c5bf; font-size: 22px; line-height: 1.55; }
+    .section li { padding-left: 0; margin: 0 0 12px; }
+    .section li:last-child { margin-bottom: 0; }
+    .description { margin: 18px 14px 34px; color: #c9c6c0; font-size: 21px; line-height: 1.55; }
+    .ad-card { margin: 0 14px 20px; padding: 24px 22px; border-radius: 32px; border: 1px solid rgba(255,218,145,.17); background: rgba(40,34,25,.82); }
+    .ad-title { font-size: 23px; font-weight: 850; line-height: 1.45; margin-bottom: 14px; }
+    .ad-title span { color: var(--gold); }
+    .ad-card p { color: #c8c5bf; font-size: 21px; line-height: 1.5; margin: 12px 0; }
+    .ad-card p.strong { color: #fff; }
+    .ad-button { width: 100%; min-height: 76px; margin-top: 20px; font-size: 22px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px 22px; padding: 4px 2px 20px; }
+    .footer-links a { color: #c9c6c0; text-decoration: underline; font-size: 18px; }
+    .bottom-nav {
+      position: fixed; z-index: 10; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom));
+      width: min(calc(100% - 20px), 880px); min-height: 94px; padding: 9px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; border-radius: 31px;
+      background: rgba(27,28,32,.97); border: 1px solid rgba(255,255,255,.17); box-shadow: 0 8px 30px #0008;
+      backdrop-filter: blur(18px);
+    }
+    .nav-item { border: 0; border-radius: 23px; color: #c9c7c1; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 17px; font-weight: 750; cursor: pointer; }
+    .nav-item.active { background: var(--gold); color: #2b210f; }
+    .nav-icon { font-size: 26px; line-height: 1; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .simple-panel { background: rgba(28,29,33,.98); border: 1px solid rgba(255,255,255,.14); border-radius: 34px; padding: 27px 22px; }
+    .simple-panel h2 { margin: 0 0 12px; font-size: 30px; }
+    .simple-panel p { margin: 0 0 18px; font-size: 20px; color: #dedbd4; }
+    .simple-panel .btn { display: inline-flex; min-height: 64px; font-size: 21px; }
+    @media (max-width: 420px) {
+      .app { width: 100%; padding: 14px 5px 16px; }
+      .brand img { width: 72px; height: 72px; border-radius: 19px; }
+      .product-card { width: 100%; border-radius: 27px; padding: 23px 7px 18px; }
+      h1 { margin-left: 8px; margin-right: 8px; font-size: 33px; }
+      .buy-box { margin-left: 7px; margin-right: 7px; padding: 18px 13px; }
+      .price-label { font-size: 16px; }
+      .price { font-size: 33px; }
+      .btn { min-height: 68px; font-size: 21px; }
+      .reviews { font-size: 21px; }
+      .section, .description, .ad-card { margin-left: 7px; margin-right: 7px; }
+      .section summary { font-size: 21px; padding: 20px 17px; }
+      .section ul { font-size: 20px; margin-left: 43px; margin-right: 12px; }
+      .description, .ad-card p { font-size: 18px; }
+      .ad-title { font-size: 21px; }
+      .bottom-nav { width: calc(100% - 12px); min-height: 86px; }
+      .nav-item { font-size: 15px; }
+    }
+
+    /* Компактный масштаб для телефонов: больше контента помещается на экране */
+    @media (max-width: 760px) {
+      .app { width: 100%; padding: 10px 7px 14px; }
+      .brand { gap: 10px; margin: 0 4px 17px; }
+      .brand img { width: 58px; height: 58px; border-radius: 15px; }
+      .brand-name { font-size: 27px; letter-spacing: 0; }
+      .product-card { border-radius: 22px; padding: 17px 7px 14px; }
+      h1 { margin: 0 8px 17px; font-size: clamp(22px, 5.2vw, 30px); line-height: 1.16; letter-spacing: -.4px; }
+      .gallery-wrap { margin-bottom: 9px; }
+      .gallery { aspect-ratio: 1.8 / 1; border-radius: 19px; }
+      .counter { right: 8px; bottom: 8px; padding: 6px 10px; border-radius: 11px; font-size: 14px; }
+      .swipe-hint { font-size: 13px; margin: 0 9px 18px; }
+      .buy-box { margin: 0 6px 18px; padding: 13px 12px 12px; border-radius: 20px; }
+      .buy-row { gap: 8px; grid-template-columns: 1fr 1.05fr; }
+      .price-label { font-size: 13px; }
+      .price { font-size: 25px; }
+      .btn { min-height: 49px; padding: 9px 11px; border-radius: 15px; font-size: 16px; }
+      .reviews { min-height: 49px; margin-top: 9px; border-radius: 15px; font-size: 16px; }
+      .section { margin: 0 6px 9px; border-radius: 18px; }
+      .section summary { padding: 14px 13px; font-size: 16px; }
+      .section summary::before { font-size: 11px; margin-right: 7px; }
+      .section ul { margin: -2px 12px 15px 34px; font-size: 15px; line-height: 1.45; }
+      .section li { margin-bottom: 7px; }
+      .description { margin: 12px 8px 20px; font-size: 15px; line-height: 1.45; }
+      .ad-card { margin: 0 6px 14px; padding: 15px 13px; border-radius: 20px; }
+      .ad-title { font-size: 16px; line-height: 1.35; margin-bottom: 9px; }
+      .ad-card p { font-size: 14px; line-height: 1.4; margin: 8px 0; }
+      .ad-button { min-height: 49px; margin-top: 12px; font-size: 15px; }
+      .footer-links { gap: 10px 14px; padding: 3px 4px 14px; }
+      .footer-links a { font-size: 13px; }
+      .bottom-nav {
+        width: calc(100% - 14px); min-height: 64px; padding: 5px;
+        bottom: max(7px, env(safe-area-inset-bottom)); gap: 4px; border-radius: 22px;
+      }
+      .nav-item { border-radius: 16px; gap: 3px; font-size: 12px; }
+      .nav-icon { font-size: 19px; }
+      .simple-panel { border-radius: 22px; padding: 19px 15px; }
+      .simple-panel h2 { font-size: 23px; }
+      .simple-panel p { font-size: 15px; }
+      .simple-panel .btn { min-height: 49px; font-size: 16px; }
+    }
+  </style>
 </head>
 <body>
-<div class="hero">
-    <div class="htop">
-        <div class="brand"><div class="ava">V</div>VARKON</div>
-        <div class="btns">
-            <div class="cbtn" onclick="openInfo('О студии VARKON','Разработка систем на Pawn, настройка лаунчеров, фикс багов и сливы для CRMP Mobile.\n\nОснователь: darksoul #VRKN','Написать @darksoul_vrkn','https://t.me')">i</div>
-            <div class="cbtn" onclick="go('https://t.me')">TG</div>
+  <main class="app">
+    <header class="brand">
+      <img src="assets/welcome.png" alt="SKARF SHOP" onerror="this.style.display='none'">
+      <div class="brand-name">SKARF <span>SHOP</span></div>
+    </header>
+
+    <section class="view active" id="storeView">
+      <article class="product-card">
+        <h1><span class="snow">❄️</span> Новогодний проект<br>BLACK RUSSIA</h1>
+
+        <div class="gallery-wrap">
+          <div class="gallery" id="gallery" aria-label="Скриншоты проекта BLACK RUSSIA">
+            <img src="assets/mod-skarf-1.png" alt="Скриншот проекта 1">
+            <img src="assets/mod-skarf-2.png" alt="Скриншот проекта 2">
+            <img src="assets/mod-skarf-3.png" alt="Скриншот проекта 3">
+            <img src="assets/mod-skarf-4.png" alt="Скриншот проекта 4">
+            <img src="assets/mod-skarf-5.png" alt="Скриншот проекта 5">
+            <img src="assets/mod-skarf-6.png" alt="Скриншот проекта 6">
+          </div>
+          <div class="counter" id="counter">1 / 6</div>
         </div>
-    </div>
-    <div class="htext">
-        <h1>Свой сервер<span>CRMP Mobile</span></h1>
-        <p>Разработка и сливы под ключ • от 399 ₽</p>
-    </div>
-</div>
+        <p class="swipe-hint">Листайте скриншоты свайпом</p>
 
-<div class="grid">
-    <div class="card" onclick="openBuy('VARKON ULTRA (999 ₽)','• Написание сложных систем на Pawn\n• Сборка и привязка лаунчера\n• Настройка VDS и базы данных MySQL\n• Полная поддержка от darksoul #VRKN')">
-        <div class="badge">MAX</div>
-        <div>
-            <div class="ctitle">VARKON ULTRA</div>
-            <div class="csub">pawn + лаунчер</div>
-            <div class="cprice">999 ₽ <span>купить →</span></div>
-        </div>
-    </div>
-    <div class="card" onclick="openBuy('VARKON PRO (399 ₽)','• Исправление багов и крашей в моде\n• Установка готовых систем / маппинга\n• Базовая настройка сервера и БД')">
-        <div class="badge blue">PRO</div>
-        <div>
-            <div class="ctitle">VARKON PRO</div>
-            <div class="csub">системы + фикс</div>
-            <div class="cprice">399 ₽ <span>купить →</span></div>
-        </div>
-    </div>
-</div>
-
-<div class="box" onclick="openInfo('Запуск в 3 шага','1. Выбираете нужный пакет и описываете задачу.\n2. Разработчик @darksoul_vrkn оценивает сроки и делает сборку.\n3. Получаете готовый результат с проверкой.','Написать разработчику','https://t.me')">
-    <div class="bhead">
-        <div class="btitle">Запуск в 3 шага</div>
-        <div class="bright">10–15 мин <span class="arr">→</span></div>
-    </div>
-    <div class="steps">
-        <div class="step"><b>1</b> Проект</div>
-        <div class="step"><b>2</b> Сборка</div>
-        <div class="step"><b>3</b> Запуск</div>
-    </div>
-</div>
-
-<div class="box" onclick="openInfo('VARKON BUILD — В разработке','Сейчас студия VARKON готовит собственную чистую сборку CRMP Mobile (мод + лаунчер + сайт).\n\nСледите за релизами и бесплатными сливами в канале!','Связаться с автором','https://t.me')">
-    <div class="bhead" style="margin-bottom:4px">
-        <div class="btitle"><span class="on"><span class="dot"></span>ONLINE</span> Студия VARKON в работе</div>
-        <span class="arr">→</span>
-    </div>
-    <div class="lrow">
-        <div class="lnum">24/7 <span>поддержка · сливы в ТГК</span></div>
-        <svg width="90" height="30" viewBox="0 0 100 35"><path d="M0,28 Q15,10 30,22 T60,15 T100,8" fill="none" stroke="#8e8e93" stroke-width="2"/></svg>
-    </div>
-    <div class="tick">В разработке: <b>VARKON BUILD</b> <span>· релиз скоро</span></div>
-</div>
-
-<div class="row" onclick="openInfo('PRO или ULTRA?','VARKON PRO (399 ₽):\nТочечный фикс багов, настройка VDS и установка скриптов.\n\nVARKON ULTRA (999 ₽):\nРазработка систем с нуля, работа с лаунчером и полная настройка проекта.','Оформить заказ','https://t.me')">
-    <div class="rleft">
-        <div class="rico">VS</div>
-        <div><div class="rtitle">PRO или ULTRA?</div><div class="rsub">Сравни, что входит в каждый</div></div>
-    </div>
-    <span class="arr">→</span>
-</div>
-
-<div class="row" onclick="openInfo('Свежее в VARKON','Бесплатные сливы систем, маппинга и лаунчеров для CRMP Mobile регулярно выходят в нашем официальном канале.','Написать @darksoul_vrkn','https://t.me')">
-    <div class="rleft">
-        <div class="rico">DEV<span class="ntag">NEW</span></div>
-        <div><div class="rtitle">Свежее в VARKON</div><div class="rsub">Новые сливы и системы CRMP</div></div>
-    </div>
-    <span class="arr">→</span>
-</div>
-
-<div class="nav">
-    <div class="nbtn act" onclick="setTab(this);window.scrollTo({top:0,behavior:'smooth'})">Главная</div>
-    <div class="nbtn" onclick="setTab(this);openBuy('Услуги VARKON STUDIO','Выберите нужный пакет (PRO или ULTRA) или опишите свою задачу для оценки стоимости.')">Услуги</div>
-    <div class="nbtn" onclick="setTab(this);go('https://t.me')">Чат</div>
-    <div class="nbtn" onclick="setTab(this);openInfo('О студии VARKON','VARKON STUDIO — CRMP Mobile Development.\nРазработчик: darksoul #VRKN (@darksoul_vrkn)','Перейти в профиль','https://t.me')">Инфо</div>
-</div>
-
-<div class="mbg" id="mbg" onclick="if(event.target===this)closeM()">
-    <div class="modal">
-        <div class="mhead">
-            <div class="mtitle" id="mt">Заголовок</div>
-            <div class="mclose" onclick="closeM()">✕</div>
-        </div>
-        <div class="mdesc" id="md">Описание</div>
-        
-        <div id="payBox" style="display:none;background:#0d0d10;border:1px solid rgba(0,255,136,.25);border-radius:16px;padding:14px;margin-bottom:16px">
-            <div style="font-size:12px;color:#8e8e93;margin-bottom:8px">Выберите способ оплаты:</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px">
-                <button type="button" onclick="setPay('stars')" id="pStars" style="padding:8px 4px;border-radius:10px;border:1px solid #ffd700;background:rgba(255,215,0,.15);color:#ffd700;font-weight:800;font-size:11px;cursor:pointer">⭐️ Stars</button>
-                <button type="button" onclick="setPay('card')" id="pCard" style="padding:8px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#16161a;color:#8e8e93;font-weight:700;font-size:11px;cursor:pointer">💳 Карта</button>
-                <button type="button" onclick="setPay('crypto')" id="pCrypto" style="padding:8px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#16161a;color:#8e8e93;font-weight:700;font-size:11px;cursor:pointer">💎 USDT</button>
+        <div class="buy-box">
+          <div class="buy-row">
+            <div>
+              <div class="price-label">Стоимость товара</div>
+              <div class="price">400 ₽</div>
             </div>
-            
-            <div id="starsInfo" style="background:#16161a;padding:12px;border-radius:10px;font-size:13px;color:#e2e8f0;margin-bottom:4px">
-                Оплата официальными звёздами Telegram внутри приложения. Сумма: <b id="starsAmount" style="color:#ffd700">220 ⭐️</b>
-            </div>
-
-                        <div id="manualBox" style="display:none">
-                <div style="font-size:11px;color:#8e8e93;margin-bottom:4px">Реквизиты (нажмите, чтобы скопировать):</div>
-                <div onclick="copyReq()" style="background:#16161a;padding:10px 12px;border-radius:10px;font-family:monospace;font-size:13px;font-weight:700;color:#00ff88;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:6px">
-                    <span id="reqText">9112 3801 7997 0233</span>
-                    <span style="font-size:11px;color:#00d2ff" id="copyStatus">Копировать</span>
-                </div>
-                <div id="payHint" style="font-size:11px;color:#94a3b8;margin-bottom:10px;line-height:1.35">
-                    Для оплаты из РФ: Сбер / Т-Банк → Перевод за рубеж (Беларусь) по номеру карты Белкарт или СБП +375...
-                </div>
-                <input type="text" id="clientContact" placeholder="Ваш @username для выдачи заказа" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#16161a;color:#fff;font-size:13px;outline:none">
-            </div>
+            <button class="btn" id="buyButton" type="button">Купить</button>
+          </div>
+          <a class="btn reviews" href="https://t.me/skarfotziv" target="_blank" rel="noopener">Посмотреть отзывы</a>
         </div>
 
-        <button class="mbtn" id="mb">Продолжить</button>
-    </div>
-</div>
+        <details class="section" open>
+          <summary>🎄 Новогоднее обновление</summary>
+          <ul>
+            <li>Новогодний ивент</li>
+            <li>Выпадение подарков как в BLACK RUSSIA</li>
+            <li>Исправлено отображение кейсов в руках персонажа</li>
+          </ul>
+        </details>
 
-<script>
-const tg = window.Telegram ? window.Telegram.WebApp : null;
-const REQUISITES = {
-    card: '9112 0000 0000 0000 (Белкарт / РБ)',
-    crypto: 'TYourTronWalletAddressHere123456789'
-};
-let currentItem = '';
-let currentStars = 220;
-let currentMethod = 'stars';
+        <details class="section" open>
+          <summary>🎮 Игровые механики</summary>
+          <ul>
+            <li>Кейсы и полностью рабочая система наград Reward</li>
+            <li>BLACK PASS с сезоном</li>
+            <li>Маркетплейс и полностью рабочий аукцион</li>
+            <li>Полностью рабочая система семей</li>
+            <li>Инвентарь для аксессуаров и скинов</li>
+            <li>Трейды с обменом предметами между игроками</li>
+            <li>Перезарядка</li>
+            <li>Кости, блэкджек и рабочее казино как в BLACK RUSSIA</li>
+            <li>Контейнеры, ЗАГС и строительная компания</li>
+            <li>Календарь и компьютерный клуб с двумя картами</li>
+            <li>Магазины одежды и аксессуаров</li>
+            <li>Рабочая команда <span style="color:var(--gold)">/changeprop</span></li>
+          </ul>
+        </details>
 
-if (tg) {
-    tg.expand();
-    tg.setHeaderColor('#08080a');
-    tg.setBackgroundColor('#08080a');
-}
+        <details class="section" open>
+          <summary>🚘 Транспорт</summary>
+          <ul>
+            <li>Тюнинг с сохранением</li>
+            <li>Система номерных знаков и гаражи</li>
+            <li>Рабочие прошивки и нитро</li>
+            <li>Рабочие винилы, в том числе на фракционном транспорте</li>
+          </ul>
+        </details>
 
-function setTab(el) {
-    document.querySelectorAll('.nbtn').forEach(b => b.classList.remove('act'));
-    el.classList.add('act');
-}
+        <details class="section">
+          <summary>👮 Фракции и администрирование</summary>
+          <ul>
+            <li>Полностью рабочая ФСИН</li>
+            <li>Фракционное меню</li>
+            <li>Админка для ютуберов</li>
+          </ul>
+        </details>
 
-function go(path) {
-    const clean = (!path || path.startsWith('http')) ? 'darksoul_vrkn' : path;
-    const url = 'https:/' + '/t.me/' + clean;
-    if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
-    else window.location.href = url;
-}
+        <p class="description">В комплекте установка мода на ваш хостинг и APK с названием проекта. Использование бессрочное.</p>
 
-function closeM() {
-    document.getElementById('mbg').classList.remove('open');
-}
+        <section class="ad-card">
+          <div class="ad-title">▼ 📣 Реклама в SKARF STUDIO · 3 часа · 170 ₽ или 100 ⭐</div>
+          <p>Размещение рекламного поста в Telegram-канале SKARF STUDIO на 3 часа.</p>
+          <p class="strong">После оплаты отправьте текст рекламы и при желании одну фотографию. После проверки пост автоматически публикуется и удаляется по окончании срока.</p>
+          <button class="btn ad-button" id="adButton" type="button">Выбрать способ оплаты в боте</button>
+        </section>
 
-function setPay(type) {
-    currentMethod = type;
-    const btns = {stars: 'pStars', card: 'pCard', crypto: 'pCrypto'};
-    Object.keys(btns).forEach(k => {
-        const el = document.getElementById(btns[k]);
-        const active = k === type;
-        el.style.borderColor = active ? (k === 'stars' ? '#ffd700' : '#00ff88') : 'rgba(255,255,255,.1)';
-        el.style.background = active ? (k === 'stars' ? 'rgba(255,215,0,.15)' : 'rgba(0,255,136,.15)') : '#16161a';
-        el.style.color = active ? (k === 'stars' ? '#ffd700' : '#fff') : '#8e8e93';
+        <footer class="footer-links">
+          <a href="https://t.me/def_crmp" target="_blank" rel="noopener">Поддержка</a>
+          <a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_blank" rel="noopener">Пользовательское соглашение</a>
+          <a href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_blank" rel="noopener">Конфиденциальность</a>
+        </footer>
+      </article>
+    </section>
+
+    <section class="view" id="ordersView">
+      <div class="simple-panel">
+        <h2>Мои заказы</h2>
+        <p>Ваши заказы и их статусы появятся здесь.</p>
+      </div>
+    </section>
+
+    <section class="view" id="projectsView">
+      <div class="simple-panel">
+        <h2>Мои проекты</h2>
+        <p>Установленные проекты появятся здесь.</p>
+        <button class="btn" type="button" data-tab="store">Открыть магазин</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Навигация">
+    <button class="nav-item active" type="button" data-tab="store"><span class="nav-icon">♧</span><span>Магазин</span></button>
+    <button class="nav-item" type="button" data-tab="orders"><span class="nav-icon">▤</span><span>Заказы</span></button>
+    <button class="nav-item" type="button" data-tab="projects"><span class="nav-icon">▣</span><span>Проекты</span></button>
+  </nav>
+
+  <script>
+    // Ссылки Mini App.
+    const SHOP_CONFIG = {
+      reviewsUrl: "https://t.me/skarfotziv",
+      supportUrl: "https://t.me/def_crmp",
+      botUrl: "https://t.me/ehdiv238dhbwkbot",
+      buyUrl: "https://t.me/ehdiv238dhbwkbot",
+      adUrl: "https://t.me/ehdiv238dhbwkbot?start=ads",
+      productPrice: 400
+    };
+
+    const gallery = document.getElementById("gallery");
+    const counter = document.getElementById("counter");
+    const slides = Array.from(gallery.querySelectorAll("img"));
+
+    function updateCounter() {
+      const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
+      counter.textContent = `${Math.min(index + 1, slides.length)} / ${slides.length}`;
+    }
+    gallery.addEventListener("scroll", () => requestAnimationFrame(updateCounter), { passive: true });
+    window.addEventListener("resize", updateCounter);
+
+    function showTab(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      const target = document.getElementById(name + "View");
+      if (target) target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll("[data-tab]").forEach(button => {
+      button.addEventListener("click", () => showTab(button.dataset.tab));
     });
 
-    const btn = document.getElementById('mb');
-    if (type === 'stars') {
-        document.getElementById('starsInfo').style.display = 'block';
-        document.getElementById('manualBox').style.display = 'none';
-        btn.innerText = '⭐️ Оплатить ' + currentStars + ' Stars';
-        btn.style.background = 'linear-gradient(90deg, #ffd700, #ffaa00)';
-    } else {
-        document.getElementById('starsInfo').style.display = 'none';
-        document.getElementById('manualBox').style.display = 'block';
-        document.getElementById('payHint').style.display = (type === 'card') ? 'block' : 'none';
-        document.getElementById('reqText').innerText = REQUISITES[type];
-        document.getElementById('copyStatus').innerText = 'Копировать';
-        btn.innerText = '✅ Я оплатил — подтвердить';
-        btn.style.background = 'linear-gradient(90deg, #00d2ff, #00ff88)';
+    document.querySelector(".reviews").href = SHOP_CONFIG.reviewsUrl;
+
+    function openTelegramDestination(url) {
+      if (window.Telegram?.WebApp?.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(url);
+      } else {
+        window.location.href = url;
+      }
     }
-}
 
-function copyReq() {
-    const text = document.getElementById('reqText').innerText.split(' (')[0];
-    navigator.clipboard.writeText(text);
-    document.getElementById('copyStatus').innerText = 'Скопировано!';
-    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-}
+    // Покупка открывает чат с ботом.
+    document.getElementById("buyButton").addEventListener("click", () => {
+      openTelegramDestination(SHOP_CONFIG.buyUrl);
+    });
 
-function openInfo(title, desc, btnText) {
-    document.getElementById('payBox').style.display = 'none';
-    document.getElementById('mt').innerText = title;
-    document.getElementById('md').innerText = desc;
-    const btn = document.getElementById('mb');
-    btn.innerText = btnText;
-    btn.style.background = 'linear-gradient(90deg,#00d2ff,#00ff88)';
-    btn.onclick = function() { closeM(); };
-    document.getElementById('mbg').classList.add('open');
-}
+    // Реклама сразу запускает сценарий /start ads.
+    document.getElementById("adButton").addEventListener("click", () => {
+      openTelegramDestination(SHOP_CONFIG.adUrl);
+    });
 
-function openBuy(itemTitle, desc) {
-    currentItem = itemTitle;
-    currentStars = itemTitle.includes('999') ? 550 : 220;
-    document.getElementById('starsAmount').innerText = currentStars + ' ⭐️';
-    
-    document.getElementById('payBox').style.display = 'none';
-    document.getElementById('mt').innerText = itemTitle;
-    document.getElementById('md').innerText = desc;
-    const btn = document.getElementById('mb');
-    btn.innerText = 'Перейти к оплате';
-    btn.style.background = 'linear-gradient(90deg,#00d2ff,#00ff88)';
-    
-    btn.onclick = function() {
-        document.getElementById('payBox').style.display = 'block';
-        setPay('stars');
-        
-        btn.onclick = function() {
-            if (currentMethod === 'stars') {
-                const payload = JSON.stringify({
-                    action: 'pay_stars',
-                    item: currentItem,
-                    stars: currentStars
-                });
-                if (tg) {
-                    try { tg.sendData(payload); } catch(e) {}
-                }
-                document.getElementById('payBox').style.display = 'none';
-                document.getElementById('mt').innerText = 'Счёт в Stars сформирован!';
-                document.getElementById('md').innerText = 'Официальный счёт на ' + currentStars + ' ⭐️ отправлен вам в чат бота.\n\nНажмите кнопку оплаты в диалоге с ботом!';
-                btn.innerText = 'Закрыть и перейти к оплате';
-                btn.onclick = function() { if(tg) tg.close(); else closeM(); };
-            } else {
-                const contact = document.getElementById('clientContact').value.trim() || 'Не указан';
-                const payload = JSON.stringify({
-                    action: 'manual_pay',
-                    item: currentItem,
-                    method: currentMethod,
-                    contact: contact
-                });
-                if (tg) {
-                    try { tg.sendData(payload); } catch(e) {}
-                }
-                document.getElementById('payBox').style.display = 'none';
-                document.getElementById('mt').innerText = 'Заявка на проверку принята!';
-                document.getElementById('md').innerText = 'Товар: ' + currentItem + '\nОплата передана на проверку. Разработчик @darksoul_vrkn скоро свяжется с вами!';
-                btn.innerText = 'Закрыть окно';
-                btn.onclick = function() { closeM(); };
-            }
-        };
-    };
-    document.getElementById('mbg').classList.add('open');
-}
-</script>
+    if (window.Telegram?.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+  </script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </body>
 </html>
